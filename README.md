@@ -1,177 +1,47 @@
-# FreeSpace — Smart Tab Space Manager
+# FreeSpace — Tab Session Manager
 
-[![License: MIT](https://img.shields.io/badge/License-MIT-yellow.svg)](https://opensource.org/licenses/MIT)
-[![Chrome Extension](https://img.shields.io/badge/Chrome-Extension-blue.svg)](https://developer.chrome.com/docs/extensions/)
-[![Firefox](https://img.shields.io/badge/Firefox-Add--on-orange.svg)](https://developer.mozilla.org/en-US/docs/Mozilla/Add-ons)
-[🇨🇳 中文版](README_zh.md)
+[简体中文](README_zh.md) · [MIT license](LICENSE)
 
-> One-click tab organization for people who open too many tabs and never close them.
+FreeSpace is a Chrome extension inspired by OneTab. It saves lists of tabs from the open windows in your browser profile, groups their links by site or category, and closes eligible unpinned tabs. Search the saved sessions by title, URL, or keyword, then reopen individual links or a group.
 
-[🇬🇧 English](README.md) | [🇨 中文版](README_zh.md)
+## Install from source
 
-**FreeSpace** is a browser extension that transforms your chaotic tab overload into clean, categorized, searchable sessions. Inspired by OneTab but smarter — it auto-classifies tabs by domain, extracts keywords, warns about unsaved forms, and keeps full session history.
+Use Chrome 116 or later, as specified in [manifest.json](manifest.json). This repository documents unpacked installation. It does not link to a verified Chrome Web Store listing or a packaged release.
 
----
-
-## ✨ Features
-
-### Smart Classification Engine
-- **35+ pre-built domain rules** — GitHub tabs go to Development, Gmail to Communication, YouTube to Entertainment, etc.
-- **Per-domain sub-groups** for unknown sites — no more junk "Other" bucket. Every tab gets its own meaningful group.
-- **Custom rules** — override any classification through the settings panel. Your preferences persist across sessions.
-
-### Keyword Extraction
-- Strips noisy suffixes like ` - GitHub`, `| Stack Overflow`, `(3) Gmail`
-- Removes notification numbers and commit message prefixes
-- Unicode-safe truncation — no broken emoji or CJK characters
-
-### Safety First
-- **Beforeunload detection** — injects a lightweight script to detect unsaved form data. Warns before closing tabs with pending edits.
-- **Domain heuristic fallback** — 12 known form-heavy sites (Google Docs, Notion, Figma, Trello, etc.) always trigger warnings even if script injection fails.
-- **Audio tab warning** — detects tabs playing music/video and shows a notification before closing.
-
-### Multi-Window Support
-- Collects tabs from **all open browser windows**, not just the active one.
-- Window selector lets you view tabs per-window or all together.
-- Each window section is clearly separated with a header showing tab count.
-
-### Session History (OneTab Style)
-- Every collection is saved as a **separate session** with timestamp in IndexedDB.
-- Left sidebar shows all sessions chronologically with date, tab count, window count, and group preview.
-- Click any session to view its tabs — old sessions are never overwritten.
-- Delete individual sessions you no longer need.
-
-### 5-Second Undo
-- After collecting, a 5-second undo window lets you restore all closed tabs instantly.
-- Countdown timer shows remaining seconds.
-
-### UI Features
-- **Light/Dark theme** with smooth transition
-- **Compact/Comfortable density** modes
-- **Real-time search** across titles, URLs, and keywords (150ms debounce)
-- **Collapse/Expand** all groups with one click
-- **Restore** any group's tabs individually
-- **Bilingual** — English (default) and 中文. Auto-detects browser language, switchable in settings.
-
----
-
-## 🚀 Installation
-
-### From Source
-
-1. **Clone the repository**
-   ```bash
-   git clone https://github.com/TonySheng1998/freespace.git
-   cd freespace
-   ```
-
-2. **Load in Chrome**
-   - Open `chrome://extensions/`
-   - Enable **Developer mode** (toggle in top-right)
-   - Click **Load unpacked**
-   - Select the `freespace` folder
-
-3. **Load in Firefox**
-   - Open `about:debugging#/runtime/this-firefox`
-   - Click **Load Temporary Add-on**
-   - Select `manifest.json` from the `freespace` folder
-
-### From Chrome Web Store
-> Coming soon — currently available for local installation only.
-
----
-
-## 📖 How to Use
-
-### Collecting Tabs
-1. Click the **FreeSpace icon** in your browser toolbar (or press `Cmd+Shift+M` on Mac / `Ctrl+Shift+M` on Windows/Linux).
-2. All open tabs across all windows are collected, classified, and saved as a session.
-3. Tabs are closed and the FreeSpace dashboard opens automatically.
-
-### Browsing Your Tabs
-- The **left sidebar** shows all your saved sessions, sorted by time (newest first).
-- Click any session to view its tabs on the right.
-- If you had multiple windows, use the **window selector** at the top to filter by window or view all together.
-
-### Restoring Tabs
-- **Restore a group**: Each group card has a "Restore this group" button at the bottom.
-- **Restore all**: Click the **Undo** button in the banner (available for 5 seconds after collection).
-- **Open individual tabs**: Click any tab item to reopen it in a new tab.
-
-### Searching
-- Type in the search box to filter tabs by title, URL, or keyword.
-- Results update in real-time as you type.
-
-### Settings
-- Click the **⚙ gear icon** in the toolbar to open settings.
-- View storage usage, clear all data, or **switch language** between English and 中文.
-
----
-
-## 🏗 Architecture
-
-```
-freespace/
-├── manifest.json          # Manifest V3, bilingual metadata
-├── background.js          # Service worker: tab collection, safety checks, multi-window grouping
-├── dashboard/
-│   ├── index.html         # Main dashboard UI (sidebar + workspace)
-│   ├── style.css          # Light/dark theme, responsive, density modes
-│   └── app.js             # Session list, multi-window display, search, i18n
-├── lib/
-│   ├── i18n.js            # English/Chinese translation engine
-│   ├── classifier.js      # 35+ domain rules + custom overrides
-│   ├── summarizer.js      # Keyword extraction, noise removal
-│   ├── storage.js         # IndexedDB (sessions) + chrome.storage (settings)
-│   ├── layout.js          # Virtual scroll, density management
-│   ├── undo.js            # 5-second undo window
-│   └── utils.js           # Domain extraction, Unicode-safe truncation
-├── _locales/
-│   ├── en/messages.json   # English extension metadata
-│   └── zh/messages.json   # Chinese extension metadata
-├── icons/
-│   ├── icon16.png
-│   ├── icon48.png
-│   └── icon128.png
-└── tests/
-    ├── classifier.test.js
-    └── summarizer.test.js
+```bash
+git clone https://github.com/shengdabai/FreeSpace.git
+cd FreeSpace
 ```
 
-### Tech Stack
-- **Manifest V3** — ES module service worker
-- **IndexedDB** — Unlimited session storage
-- **chrome.scripting** — Beforeunload detection without debugging permission
-- **chrome.alarms** — Service worker keepalive
-- **Pure vanilla JS** — No framework, no dependencies
-- **Vitest** — 10 passing unit tests
+In a separate Chrome profile for testing, open `chrome://extensions/`, enable **Developer mode**, choose **Load unpacked**, and select the directory containing `manifest.json`. No npm install or build is required to load the extension. See [Chrome's extension documentation](https://developer.chrome.com/docs/extensions/).
 
----
+The current manifest uses a Chrome background service worker and does not include a Firefox background script. The Gecko metadata alone does not make this build work in Firefox. See [MDN's background compatibility notes](https://developer.mozilla.org/en-US/docs/Mozilla/Add-ons/WebExtensions/manifest.json/background#browser_support).
 
-## 🤝 Contributing
+## First collection
 
-This is a work in progress. I welcome feedback, bug reports, feature requests, and pull requests.
+1. In the test profile, open a few disposable pages, with one pinned and one unpinned. Save any work first. Clicking the toolbar icon starts collection across open windows in that profile, not just the current window. The manifest also suggests `Cmd+Shift+M` on macOS or `Ctrl+Shift+M` elsewhere, if Chrome assigns that shortcut.
+2. FreeSpace tries to detect forms that might contain unsaved work. If it prompts, cancel, dismiss, or let it time out to keep tabs open. That path can still save a session. An audio notification is only a warning and does not hold the tabs open. Detection is incomplete and cannot tell whether every form is saved.
+3. On the close path, the session is saved before FreeSpace attempts to close unpinned tabs and open its dashboard. Pinned tabs can appear in the saved session without being closed. Internal pages such as `chrome://` are skipped. If the initial session write fails, tabs are not closed.
 
-**Planned improvements:**
-- [ ] Chrome Web Store listing
-- [ ] Export/Import session data (JSON)
-- [ ] Drag-and-drop tab reordering between groups
-- [ ] Keyboard navigation improvements
-- [ ] Pinned tab preservation
-- [ ] Reading list and archive features
-- [ ] Tab group color theming
+## Undo, reopen, and storage
 
-**Found a bug or have an idea?**
-- Open an [Issue](../../issues)
-- Submit a [Pull Request](../../pulls)
-- Leave a comment on any open issue
+- **Undo:** Use the dashboard banner within five seconds of the latest recorded collection. It targets only tabs that were actually closed and tries their original windows and positions where possible. If a window is gone, the tab can open elsewhere. Undo is a short-lived browser-session record, not a permanent backup.
+- **Reopen:** After the timer expires, select a saved session in the dashboard. Click a link or choose **Restore this group** to open new tabs at those URLs. This can create duplicates, especially for pinned tabs or tabs that were not closed. Neither Undo nor reopening brings back unsaved forms, page history, or other live page state.
+- **Storage:** Sessions, including titles, URLs and window grouping, use local IndexedDB. Settings use the extension's local storage. FreeSpace has no session export or cloud sync. Deleting sessions, clearing extension data, uninstalling, or losing the profile can remove the only saved copy. Reopening a link and loading a site's icon may contact that site.
 
----
+## Develop and test
 
-## 📄 License
+Use Node.js 22.12+ on the Node 22 release line, or Node.js 24. From the repository root:
 
-MIT License — see LICENSE file.
+```bash
+npm ci
+npm test
+```
 
----
+The [tests](tests/) use browser/storage mocks to check classification, title cleanup, dashboard rendering, and saving a session before closing tabs. They do not verify live Chrome permissions, notifications, or restore behavior in a real profile.
 
-> Built with care for people who open too many tabs. 🫡
+Code entry points are the [background worker](background.js), [dashboard](dashboard/app.js), [session storage](lib/storage.js), and [Undo implementation](lib/undo.js). Report general issues in [GitHub Issues](https://github.com/shengdabai/FreeSpace/issues) and use [SECURITY.md](SECURITY.md) for security reports. Do not include private session URLs.
+
+## License
+
+Distributed under the [MIT License](LICENSE).
