@@ -29,6 +29,24 @@ The current manifest uses a Chrome background service worker and does not includ
 - **Reopen:** After the timer expires, select a saved session in the dashboard. Click a link or choose **Restore this group** to open new tabs at those URLs. This can create duplicates, especially for pinned tabs or tabs that were not closed. Neither Undo nor reopening brings back unsaved forms, page history, or other live page state.
 - **Storage:** Sessions, including titles, URLs and window grouping, use local IndexedDB. Settings use the extension's local storage. FreeSpace has no session export or cloud sync. Deleting sessions, clearing extension data, uninstalling, or losing the profile can remove the only saved copy. Reopening a link and loading a site's icon may contact that site.
 
+## Directory Structure
+
+```text
+FreeSpace/
+├── manifest.json       # Chrome Manifest V3 extension manifest
+├── background.js       # Service worker handling tab collection & shortcuts
+├── dashboard/          # Saved session dashboard UI (index.html, app.js, style.css)
+├── lib/                # Classifier, IndexedDB storage, undo, summarizer, i18n, utils
+├── _locales/           # Extension localization bundles (en/, zh/)
+├── icons/              # Extension icons (16/48/128 PNG & SVG)
+├── tab-merge-design/   # Architecture notes and design diagrams
+├── tests/              # Vitest unit tests with mocked browser/storage APIs
+├── package.json        # Test scripts and devDependencies (package-lock.json)
+├── README_zh.md        # Simplified Chinese documentation
+├── SECURITY.md         # Security reporting policy
+└── LICENSE             # MIT License
+```
+
 ## Develop and test
 
 Use Node.js 22.12+ on the Node 22 release line, or Node.js 24. From the repository root:
